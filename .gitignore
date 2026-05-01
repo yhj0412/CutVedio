@@ -1,0 +1,9 @@
+node_modules/
+uploads/
+outputs/
+.DS_Store
+*.log
+.env
+.vscode/
+dist/
+build/

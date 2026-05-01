@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频剪辑工具 - 视频编辑器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 视频剪辑工具</h1>
+            <p>轻松截取视频并添加水印</p>
+        </header>
+
+        <main>
+            <!-- 步骤 1: 上传视频 -->
+            <section class="step step-1">
+                <h2>第 1 步: 上传视频</h2>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📹</div>
+                    <p>拖拽视频到此处或点击选择</p>
+                    <input type="file" id="videoInput" accept="video/*" hidden>
+                </div>
+                <div id="uploadStatus" class="status-message"></div>
+                <div id="videoInfo" class="video-info" style="display: none;">
+                    <p>视频名称: <span id="videoName"></span></p>
+                    <p>视频时长: <span id="videoDuration"></span> 秒</p>
+                </div>
+            </section>
+
+            <!-- 步骤 2: 设置截取范围 -->
+            <section class="step step-2" id="step2" style="display: none;">
+                <h2>第 2 步: 设置截取范围</h2>
+                <div class="form-group">
+                    <label for="startTimeMin">开始时间</label>
+                    <div class="time-input-group">
+                        <input type="number" id="startTimeMin" min="0" placeholder="分" value="0">
+                        <span class="time-separator">:</span>
+                        <input type="number" id="startTimeSec" min="0" max="59" placeholder="秒" value="0">
+                    </div>
+                    <small>输入从几分几秒开始截取</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="durationMin">截取时长</label>
+                    <div class="time-input-group">
+                        <input type="number" id="durationMin" min="0" placeholder="分" value="0">
+                        <span class="time-separator">:</span>
+                        <input type="number" id="durationSec" min="0" max="59" placeholder="秒" value="10">
+                    </div>
+                    <small>输入要截取多长时间</small>
+                </div>
+
+                <div class="time-preview">
+                    <p>截取范围: <strong><span id="startTimeDisplay">0:00</span> - <span id="endTimeDisplay">0:10</span></strong></p>
+                </div>
+            </section>
+
+            <!-- 步骤 3: 添加水印 -->
+            <section class="step step-3" id="step3" style="display: none;">
+                <h2>第 3 步: 添加水印</h2>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="enableWatermark">
+                        添加水印到视频
+                    </label>
+                </div>
+
+                <div id="watermarkOptions" style="display: none;">
+                    <div class="form-group">
+                        <label for="watermarkText">水印文字</label>
+                        <input type="text" id="watermarkText" placeholder="输入水印文字" value="四块五的汉子">
+                        <small>水印将显示在视频右下角</small>
+                    </div>
+
+                    <div class="watermark-preview">
+                        <p>水印预览:</p>
+                        <div class="preview-box">
+                            <div class="preview-video"></div>
+                            <div class="watermark-demo" id="watermarkDemo">四块五的汉子</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 步骤 4: 处理视频 -->
+            <section class="step step-4" id="step4" style="display: none;">
+                <h2>第 4 步: 处理视频</h2>
+                <button id="processBtn" class="btn btn-primary" disabled>开始处理</button>
+                <div id="processingStatus" class="status-message"></div>
+                <div id="downloadSection" style="display: none;">
+                    <p class="success-message">✅ 视频处理完成！</p>
+                    <a id="downloadBtn" href="#" class="btn btn-success" download>⬇️ 下载视频</a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 视频剪辑工具 | 一个简单易用的在线视频编辑器</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
